@@ -1,14 +1,14 @@
 // Both placeholders are replaced from the final site files by the build.
 'use strict';
-const VERSION = '78487ec1966e3a6c';
-const FILES = {"index.html":{"size":1297827,"sha256":"7d3557c161b7a9d18a4ffac48074c96af3b39c62619ea0f4e60207514e91418c"},"manifest.webmanifest":{"size":635,"sha256":"689a4ec7a597ce9ba46ad5835bd879ab91a6ba2f95501e7a8ce1e94e714cd9c8"},"icon-192.png":{"size":3978,"sha256":"5c560ea297ef6417be6af2d3de57dcfeafbefe798ba0b122247bc922df2993ca"},"icon-512.png":{"size":11149,"sha256":"70fbd950e0846bd415d2b3b1275fdde92ff6d973f5761e8ee140b00701b1c646"},"icon-maskable.png":{"size":11567,"sha256":"ed3d652de79469b772ddcf9e5d52b67060741b55036e784efcf008633b148fd8"},"apple-touch-icon.png":{"size":4556,"sha256":"ee017594220bd77f8662ec6624bede08d86dbb6674efb4125740dd33122567d9"},"kai.ttf":{"size":5857936,"sha256":"242de97f86bbf8e46f7c7662bef9f0b4937dfce73a9131e1d14b717cc95f686d"},"kai.woff2":{"size":3250308,"sha256":"95a1a8cee34c41796b4a18bf4dc3329ead3f6393c971762058c9b4ad22db2ffc"},"liujian.ttf":{"size":4941300,"sha256":"45d1ab547373a41a7015d7256547a11cebb4db65bfea1b5d75b0251b2dce4b55"},"liujian.woff2":{"size":2340332,"sha256":"56c7cd446744b0b2d2f352e2fc9d600350346b523780a1e07f71a803a36f8724"},"longcang.ttf":{"size":5151676,"sha256":"ed221881bb38aea397e0a27b1cf1aea018fdaee697de67fc37288332b74a73ae"},"longcang.woff2":{"size":2945080,"sha256":"694a58f9728038f3a3249ddff9fbab379796238df0c8acc49104dd6fd2b8c62b"},"pixel.ttf":{"size":7316996,"sha256":"7e93fedda2c55bb37badb2262aaf43b08e3cb5976a0e3de2d90986ce59fe902e"},"pixel.woff2":{"size":958664,"sha256":"36af87a9bfee40173d7eff551558f02258a98304b1ec74dab4773e9931682fc7"},"round.ttf":{"size":1514968,"sha256":"1cb740d8897f0f890f324608787a4b7ba434fce5139db3efe94f2633a736bf31"},"round.woff2":{"size":871484,"sha256":"904dc5cbaa9b4906115f59c9b2432d0966ad94f28bd7b3c78deb97733ba62068"},"sans-400.ttf":{"size":10595876,"sha256":"763b21e1dd3352bda26ffb81061b49c404f359731500a3270b64b9d95d6951b9"},"sans-700.ttf":{"size":10585400,"sha256":"b30157bb8191c4ac36e5a51ce5a6763a92c9e506f184318962423d47e5c93514"},"sans.woff2":{"size":7781924,"sha256":"00b5ebc472f53f5ed3ded69572b1561e3a8871b9ce63e2223160d9a4e5a5f1e9"},"serif-1.bin":{"size":13000000,"sha256":"4783d9ce3f6345fde9630dfb2fec69374bc3a493e869c8186167a098ea3ff241"},"serif-2.bin":{"size":12125512,"sha256":"282a5a2a52dfff3cddd076e3c73912058fe3233863784f01ab76a52c654058eb"},"serif.woff2":{"size":11032372,"sha256":"692ae76a6e144a999e8586e9d974b8d575a663f3ba861132f0f312bc29900fd2"},"xiaowei.ttf":{"size":8313972,"sha256":"cbe3d7f2416e3d59175d4147c432d5c4c3cd677a438ec4ececfd42a18f55c785"},"xiaowei.woff2":{"size":2469112,"sha256":"42bab768d0c9451be8e51bb5170b779fc19ae80731a3fa63a2845f63b665b8ee"},"zhimang.ttf":{"size":4052868,"sha256":"e1f4d3ff1f91533c6909e88a51f77a0924d62eea1383314b0f5d30d2f4406278"},"zhimang.woff2":{"size":2300720,"sha256":"d8ae6a7f291fbaeda78ea6e7dde4459d5b3f9fe30d4e850afe5ea04225fa220a"},"FONT-LICENSES.txt":{"size":58942,"sha256":"179db9a2fb8ebab0ad9642d877efe34dee81a819fd4eceb077435a65a4c4f7da"}};
+const VERSION = '1bbdcc826fad5fe4';
+const FILES = {"offline-editor.html":{"size":1299341,"sha256":"24dc987b5a23be192685ef3d32a248b1b1e81ca06a3d7ac1cc4cdbae3b31059d"},"manifest.webmanifest":{"size":635,"sha256":"689a4ec7a597ce9ba46ad5835bd879ab91a6ba2f95501e7a8ce1e94e714cd9c8"},"icon-192.png":{"size":3978,"sha256":"5c560ea297ef6417be6af2d3de57dcfeafbefe798ba0b122247bc922df2993ca"},"icon-512.png":{"size":11149,"sha256":"70fbd950e0846bd415d2b3b1275fdde92ff6d973f5761e8ee140b00701b1c646"},"icon-maskable.png":{"size":11567,"sha256":"ed3d652de79469b772ddcf9e5d52b67060741b55036e784efcf008633b148fd8"},"apple-touch-icon.png":{"size":4556,"sha256":"ee017594220bd77f8662ec6624bede08d86dbb6674efb4125740dd33122567d9"},"kai.ttf":{"size":5857936,"sha256":"242de97f86bbf8e46f7c7662bef9f0b4937dfce73a9131e1d14b717cc95f686d"},"kai.woff2":{"size":3250308,"sha256":"95a1a8cee34c41796b4a18bf4dc3329ead3f6393c971762058c9b4ad22db2ffc"},"liujian.ttf":{"size":4941300,"sha256":"45d1ab547373a41a7015d7256547a11cebb4db65bfea1b5d75b0251b2dce4b55"},"liujian.woff2":{"size":2340332,"sha256":"56c7cd446744b0b2d2f352e2fc9d600350346b523780a1e07f71a803a36f8724"},"longcang.ttf":{"size":5151676,"sha256":"ed221881bb38aea397e0a27b1cf1aea018fdaee697de67fc37288332b74a73ae"},"longcang.woff2":{"size":2945080,"sha256":"694a58f9728038f3a3249ddff9fbab379796238df0c8acc49104dd6fd2b8c62b"},"pixel.ttf":{"size":7316996,"sha256":"7e93fedda2c55bb37badb2262aaf43b08e3cb5976a0e3de2d90986ce59fe902e"},"pixel.woff2":{"size":958664,"sha256":"36af87a9bfee40173d7eff551558f02258a98304b1ec74dab4773e9931682fc7"},"round.ttf":{"size":1514968,"sha256":"1cb740d8897f0f890f324608787a4b7ba434fce5139db3efe94f2633a736bf31"},"round.woff2":{"size":871484,"sha256":"904dc5cbaa9b4906115f59c9b2432d0966ad94f28bd7b3c78deb97733ba62068"},"sans-400.ttf":{"size":10595876,"sha256":"763b21e1dd3352bda26ffb81061b49c404f359731500a3270b64b9d95d6951b9"},"sans-700.ttf":{"size":10585400,"sha256":"b30157bb8191c4ac36e5a51ce5a6763a92c9e506f184318962423d47e5c93514"},"sans.woff2":{"size":7781924,"sha256":"00b5ebc472f53f5ed3ded69572b1561e3a8871b9ce63e2223160d9a4e5a5f1e9"},"serif-1.bin":{"size":13000000,"sha256":"4783d9ce3f6345fde9630dfb2fec69374bc3a493e869c8186167a098ea3ff241"},"serif-2.bin":{"size":12125512,"sha256":"282a5a2a52dfff3cddd076e3c73912058fe3233863784f01ab76a52c654058eb"},"serif.woff2":{"size":11032372,"sha256":"692ae76a6e144a999e8586e9d974b8d575a663f3ba861132f0f312bc29900fd2"},"xiaowei.ttf":{"size":8313972,"sha256":"cbe3d7f2416e3d59175d4147c432d5c4c3cd677a438ec4ececfd42a18f55c785"},"xiaowei.woff2":{"size":2469112,"sha256":"42bab768d0c9451be8e51bb5170b779fc19ae80731a3fa63a2845f63b665b8ee"},"zhimang.ttf":{"size":4052868,"sha256":"e1f4d3ff1f91533c6909e88a51f77a0924d62eea1383314b0f5d30d2f4406278"},"zhimang.woff2":{"size":2300720,"sha256":"d8ae6a7f291fbaeda78ea6e7dde4459d5b3f9fe30d4e850afe5ea04225fa220a"},"FONT-LICENSES.txt":{"size":58942,"sha256":"179db9a2fb8ebab0ad9642d877efe34dee81a819fd4eceb077435a65a4c4f7da"}};
 const BASE = self.registration.scope;
 const PREFIX = 'pimopi:' + BASE + ':';
 const CORE = PREFIX + 'core:' + VERSION;
 // Content-addressed fonts survive an app update without a second 100+ MB copy.
 const ASSETS = PREFIX + 'assets';
 const groups = {core:[],fonts:[],psd:[]};
-const routes = new Map([[BASE,'index.html']]);
+const routes = new Map([[BASE,'index.html'],[new URL('index.html',BASE).href,'index.html']]);
 const manifest = new Map();
 for (const [name,info] of Object.entries(FILES)) {
   const url = new URL(name,BASE).href;
@@ -23,6 +23,7 @@ for (const [name,info] of Object.entries(FILES)) {
 const jobs = new Map(), batches = new Map(), failures = new Set();
 const restarting = new Set();
 const stalledAfter = 15000;
+const offlineEditor = 'offline-editor.html';
 
 function route(url) {
   const u = new URL(url);
@@ -138,6 +139,23 @@ async function save(file,data) {
   const cache = await caches.open(file.cache);
   await cache.put(file.key,response(data));
 }
+async function serveEditor(request) {
+  // Offline startup uses a small shell and the font files already stored on
+  // the device. Online visits to an unprepared device receive the inline fonts.
+  const shell = await cached(manifest.get(offlineEditor));
+  if (shell) {
+    const assets = new Set(await inventory(ASSETS).catch(()=>[]));
+    if (groups.fonts.every(name=>assets.has(manifest.get(name).key))) return shell;
+  }
+  try {
+    const latest=await fetch(request);
+    return latest.ok || !shell ? latest : shell;
+  }
+  catch (error) {
+    if (shell) return shell;
+    throw error;
+  }
+}
 function startJob(name,retry) {
   const old = jobs.get(name);
   if (old && !retry) return old;
@@ -229,8 +247,12 @@ self.addEventListener('fetch',event=>{
   const request = event.request;
   if (request.method!=='GET' || request.headers.has('range') || request.headers.has('authorization')) return;
   const name = route(request.url);
-  if (!name) return;
+  if (name==='index.html') {
+    event.respondWith(serveEditor(request));
+    return;
+  }
   const file = manifest.get(name);
+  if (!file) return;
   const lookup = cached(file).then(hit=>hit ? {hit} :
     startJob(name,file.group==='fonts' && request.cache==='reload'));
   // Never make canvas rendering depend on a successful disk write.
@@ -243,25 +265,13 @@ self.addEventListener('fetch',event=>{
   }));
 });
 
-// A page can start its first font download before its first worker takes control.
-async function acceptFont(name,bytes) {
-  const file = manifest.get(name);
-  if (file?.group!=='fonts' || await cached(file)) return;
-  try {
-    await verified(file,bytes);
-    await save(file,{bytes,type:'font/woff2'});
-    failures.delete(name);
-  } catch { if (!jobs.has(name)) failures.add(name) }
-  await report();
-}
 self.addEventListener('message',event=>{
   if (!isEditor(event.source)) return;
-  const {type,group,name,bytes} = event.data || {};
+  const {type,group} = event.data || {};
   const port = event.ports[0];
   if (type==='PIMOPI_STATUS') event.waitUntil(report(port || event.source));
   if ((type==='PIMOPI_CACHE' || type==='PIMOPI_RETRY') && Object.prototype.hasOwnProperty.call(groups,group)) {
     const task=type==='PIMOPI_RETRY'?retryBatch(group):batch(group);
     event.waitUntil(task.then(()=>port && report(port)));
   }
-  if (type==='PIMOPI_FONT') event.waitUntil(acceptFont(name,bytes));
 });
