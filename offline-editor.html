@@ -23769,14 +23769,28 @@ async function hostedFont(name,options) {
   // Font switching works during service worker installation and in browsers
   // where service workers are unavailable.
   const data=new Uint8Array(file.size);
-  for(const [i,part] of file.parts.entries()){
-    const result=await fetch('./font-parts/'+part,options);
-    if(!result.ok)throw Error('字体分段下载失败');
-    const bytes=new Uint8Array(await result.arrayBuffer());
-    const offset=i*file.partSize;
-    if(bytes.length!==Math.min(file.partSize,file.size-offset))throw Error('字体分段不完整');
-    data.set(bytes,offset);
+  let nextPart=0;
+  async function download(){
+    while(nextPart<file.parts.length){
+      const i=nextPart++, part='./font-parts/'+file.parts[i];
+      const offset=i*file.partSize, size=Math.min(file.partSize,file.size-offset);
+      async function read(url,request){
+        const result=await fetch(url,request);
+        if(!result.ok)throw Error('字体分段下载失败');
+        const bytes=new Uint8Array(await result.arrayBuffer());
+        if(bytes.length!==size)throw Error('字体分段不完整');
+        return bytes;
+      }
+      let bytes;
+      try { bytes=await read(part,options) }
+      catch(error) {
+        if(options.signal?.aborted || !navigator.onLine)throw error;
+        bytes=await read(part+'?retry=1',{...options,cache:'reload'});
+      }
+      data.set(bytes,offset);
+    }
   }
+  await Promise.all(Array.from({length:Math.min(3,file.parts.length)},download));
   return new Response(data);
 }
 
