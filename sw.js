@@ -1,7 +1,7 @@
 // Both placeholders are replaced from the final site files by the build.
 'use strict';
-const VERSION = '1bbdcc826fad5fe4';
-const FILES = {"offline-editor.html":{"size":1299341,"sha256":"24dc987b5a23be192685ef3d32a248b1b1e81ca06a3d7ac1cc4cdbae3b31059d"},"manifest.webmanifest":{"size":635,"sha256":"689a4ec7a597ce9ba46ad5835bd879ab91a6ba2f95501e7a8ce1e94e714cd9c8"},"icon-192.png":{"size":3978,"sha256":"5c560ea297ef6417be6af2d3de57dcfeafbefe798ba0b122247bc922df2993ca"},"icon-512.png":{"size":11149,"sha256":"70fbd950e0846bd415d2b3b1275fdde92ff6d973f5761e8ee140b00701b1c646"},"icon-maskable.png":{"size":11567,"sha256":"ed3d652de79469b772ddcf9e5d52b67060741b55036e784efcf008633b148fd8"},"apple-touch-icon.png":{"size":4556,"sha256":"ee017594220bd77f8662ec6624bede08d86dbb6674efb4125740dd33122567d9"},"kai.ttf":{"size":5857936,"sha256":"242de97f86bbf8e46f7c7662bef9f0b4937dfce73a9131e1d14b717cc95f686d"},"kai.woff2":{"size":3250308,"sha256":"95a1a8cee34c41796b4a18bf4dc3329ead3f6393c971762058c9b4ad22db2ffc"},"liujian.ttf":{"size":4941300,"sha256":"45d1ab547373a41a7015d7256547a11cebb4db65bfea1b5d75b0251b2dce4b55"},"liujian.woff2":{"size":2340332,"sha256":"56c7cd446744b0b2d2f352e2fc9d600350346b523780a1e07f71a803a36f8724"},"longcang.ttf":{"size":5151676,"sha256":"ed221881bb38aea397e0a27b1cf1aea018fdaee697de67fc37288332b74a73ae"},"longcang.woff2":{"size":2945080,"sha256":"694a58f9728038f3a3249ddff9fbab379796238df0c8acc49104dd6fd2b8c62b"},"pixel.ttf":{"size":7316996,"sha256":"7e93fedda2c55bb37badb2262aaf43b08e3cb5976a0e3de2d90986ce59fe902e"},"pixel.woff2":{"size":958664,"sha256":"36af87a9bfee40173d7eff551558f02258a98304b1ec74dab4773e9931682fc7"},"round.ttf":{"size":1514968,"sha256":"1cb740d8897f0f890f324608787a4b7ba434fce5139db3efe94f2633a736bf31"},"round.woff2":{"size":871484,"sha256":"904dc5cbaa9b4906115f59c9b2432d0966ad94f28bd7b3c78deb97733ba62068"},"sans-400.ttf":{"size":10595876,"sha256":"763b21e1dd3352bda26ffb81061b49c404f359731500a3270b64b9d95d6951b9"},"sans-700.ttf":{"size":10585400,"sha256":"b30157bb8191c4ac36e5a51ce5a6763a92c9e506f184318962423d47e5c93514"},"sans.woff2":{"size":7781924,"sha256":"00b5ebc472f53f5ed3ded69572b1561e3a8871b9ce63e2223160d9a4e5a5f1e9"},"serif-1.bin":{"size":13000000,"sha256":"4783d9ce3f6345fde9630dfb2fec69374bc3a493e869c8186167a098ea3ff241"},"serif-2.bin":{"size":12125512,"sha256":"282a5a2a52dfff3cddd076e3c73912058fe3233863784f01ab76a52c654058eb"},"serif.woff2":{"size":11032372,"sha256":"692ae76a6e144a999e8586e9d974b8d575a663f3ba861132f0f312bc29900fd2"},"xiaowei.ttf":{"size":8313972,"sha256":"cbe3d7f2416e3d59175d4147c432d5c4c3cd677a438ec4ececfd42a18f55c785"},"xiaowei.woff2":{"size":2469112,"sha256":"42bab768d0c9451be8e51bb5170b779fc19ae80731a3fa63a2845f63b665b8ee"},"zhimang.ttf":{"size":4052868,"sha256":"e1f4d3ff1f91533c6909e88a51f77a0924d62eea1383314b0f5d30d2f4406278"},"zhimang.woff2":{"size":2300720,"sha256":"d8ae6a7f291fbaeda78ea6e7dde4459d5b3f9fe30d4e850afe5ea04225fa220a"},"FONT-LICENSES.txt":{"size":58942,"sha256":"179db9a2fb8ebab0ad9642d877efe34dee81a819fd4eceb077435a65a4c4f7da"}};
+const VERSION = '47778ba0c7a705ca';
+const FILES = {"kai.ttf":{"size":5857936,"sha256":"242de97f86bbf8e46f7c7662bef9f0b4937dfce73a9131e1d14b717cc95f686d","parts":["kai.ttf-242de97f86bbf8e4-0.bin","kai.ttf-242de97f86bbf8e4-1.bin","kai.ttf-242de97f86bbf8e4-2.bin","kai.ttf-242de97f86bbf8e4-3.bin","kai.ttf-242de97f86bbf8e4-4.bin","kai.ttf-242de97f86bbf8e4-5.bin","kai.ttf-242de97f86bbf8e4-6.bin","kai.ttf-242de97f86bbf8e4-7.bin","kai.ttf-242de97f86bbf8e4-8.bin","kai.ttf-242de97f86bbf8e4-9.bin","kai.ttf-242de97f86bbf8e4-10.bin","kai.ttf-242de97f86bbf8e4-11.bin"],"partSize":524288},"kai.woff2":{"size":3250308,"sha256":"95a1a8cee34c41796b4a18bf4dc3329ead3f6393c971762058c9b4ad22db2ffc","parts":["kai.woff2-95a1a8cee34c4179-0.bin","kai.woff2-95a1a8cee34c4179-1.bin","kai.woff2-95a1a8cee34c4179-2.bin","kai.woff2-95a1a8cee34c4179-3.bin","kai.woff2-95a1a8cee34c4179-4.bin","kai.woff2-95a1a8cee34c4179-5.bin","kai.woff2-95a1a8cee34c4179-6.bin"],"partSize":524288},"liujian.ttf":{"size":4941300,"sha256":"45d1ab547373a41a7015d7256547a11cebb4db65bfea1b5d75b0251b2dce4b55","parts":["liujian.ttf-45d1ab547373a41a-0.bin","liujian.ttf-45d1ab547373a41a-1.bin","liujian.ttf-45d1ab547373a41a-2.bin","liujian.ttf-45d1ab547373a41a-3.bin","liujian.ttf-45d1ab547373a41a-4.bin","liujian.ttf-45d1ab547373a41a-5.bin","liujian.ttf-45d1ab547373a41a-6.bin","liujian.ttf-45d1ab547373a41a-7.bin","liujian.ttf-45d1ab547373a41a-8.bin","liujian.ttf-45d1ab547373a41a-9.bin"],"partSize":524288},"liujian.woff2":{"size":2340332,"sha256":"56c7cd446744b0b2d2f352e2fc9d600350346b523780a1e07f71a803a36f8724","parts":["liujian.woff2-56c7cd446744b0b2-0.bin","liujian.woff2-56c7cd446744b0b2-1.bin","liujian.woff2-56c7cd446744b0b2-2.bin","liujian.woff2-56c7cd446744b0b2-3.bin","liujian.woff2-56c7cd446744b0b2-4.bin"],"partSize":524288},"longcang.ttf":{"size":5151676,"sha256":"ed221881bb38aea397e0a27b1cf1aea018fdaee697de67fc37288332b74a73ae","parts":["longcang.ttf-ed221881bb38aea3-0.bin","longcang.ttf-ed221881bb38aea3-1.bin","longcang.ttf-ed221881bb38aea3-2.bin","longcang.ttf-ed221881bb38aea3-3.bin","longcang.ttf-ed221881bb38aea3-4.bin","longcang.ttf-ed221881bb38aea3-5.bin","longcang.ttf-ed221881bb38aea3-6.bin","longcang.ttf-ed221881bb38aea3-7.bin","longcang.ttf-ed221881bb38aea3-8.bin","longcang.ttf-ed221881bb38aea3-9.bin"],"partSize":524288},"longcang.woff2":{"size":2945080,"sha256":"694a58f9728038f3a3249ddff9fbab379796238df0c8acc49104dd6fd2b8c62b","parts":["longcang.woff2-694a58f9728038f3-0.bin","longcang.woff2-694a58f9728038f3-1.bin","longcang.woff2-694a58f9728038f3-2.bin","longcang.woff2-694a58f9728038f3-3.bin","longcang.woff2-694a58f9728038f3-4.bin","longcang.woff2-694a58f9728038f3-5.bin"],"partSize":524288},"pixel.ttf":{"size":7316996,"sha256":"7e93fedda2c55bb37badb2262aaf43b08e3cb5976a0e3de2d90986ce59fe902e","parts":["pixel.ttf-7e93fedda2c55bb3-0.bin","pixel.ttf-7e93fedda2c55bb3-1.bin","pixel.ttf-7e93fedda2c55bb3-2.bin","pixel.ttf-7e93fedda2c55bb3-3.bin","pixel.ttf-7e93fedda2c55bb3-4.bin","pixel.ttf-7e93fedda2c55bb3-5.bin","pixel.ttf-7e93fedda2c55bb3-6.bin","pixel.ttf-7e93fedda2c55bb3-7.bin","pixel.ttf-7e93fedda2c55bb3-8.bin","pixel.ttf-7e93fedda2c55bb3-9.bin","pixel.ttf-7e93fedda2c55bb3-10.bin","pixel.ttf-7e93fedda2c55bb3-11.bin","pixel.ttf-7e93fedda2c55bb3-12.bin","pixel.ttf-7e93fedda2c55bb3-13.bin"],"partSize":524288},"pixel.woff2":{"size":958664,"sha256":"36af87a9bfee40173d7eff551558f02258a98304b1ec74dab4773e9931682fc7","parts":["pixel.woff2-36af87a9bfee4017-0.bin","pixel.woff2-36af87a9bfee4017-1.bin"],"partSize":524288},"round.ttf":{"size":1514968,"sha256":"1cb740d8897f0f890f324608787a4b7ba434fce5139db3efe94f2633a736bf31","parts":["round.ttf-1cb740d8897f0f89-0.bin","round.ttf-1cb740d8897f0f89-1.bin","round.ttf-1cb740d8897f0f89-2.bin"],"partSize":524288},"round.woff2":{"size":871484,"sha256":"904dc5cbaa9b4906115f59c9b2432d0966ad94f28bd7b3c78deb97733ba62068","parts":["round.woff2-904dc5cbaa9b4906-0.bin","round.woff2-904dc5cbaa9b4906-1.bin"],"partSize":524288},"sans-400.ttf":{"size":10595876,"sha256":"763b21e1dd3352bda26ffb81061b49c404f359731500a3270b64b9d95d6951b9","parts":["sans-400.ttf-763b21e1dd3352bd-0.bin","sans-400.ttf-763b21e1dd3352bd-1.bin","sans-400.ttf-763b21e1dd3352bd-2.bin","sans-400.ttf-763b21e1dd3352bd-3.bin","sans-400.ttf-763b21e1dd3352bd-4.bin","sans-400.ttf-763b21e1dd3352bd-5.bin","sans-400.ttf-763b21e1dd3352bd-6.bin","sans-400.ttf-763b21e1dd3352bd-7.bin","sans-400.ttf-763b21e1dd3352bd-8.bin","sans-400.ttf-763b21e1dd3352bd-9.bin","sans-400.ttf-763b21e1dd3352bd-10.bin","sans-400.ttf-763b21e1dd3352bd-11.bin","sans-400.ttf-763b21e1dd3352bd-12.bin","sans-400.ttf-763b21e1dd3352bd-13.bin","sans-400.ttf-763b21e1dd3352bd-14.bin","sans-400.ttf-763b21e1dd3352bd-15.bin","sans-400.ttf-763b21e1dd3352bd-16.bin","sans-400.ttf-763b21e1dd3352bd-17.bin","sans-400.ttf-763b21e1dd3352bd-18.bin","sans-400.ttf-763b21e1dd3352bd-19.bin","sans-400.ttf-763b21e1dd3352bd-20.bin"],"partSize":524288},"sans-700.ttf":{"size":10585400,"sha256":"b30157bb8191c4ac36e5a51ce5a6763a92c9e506f184318962423d47e5c93514","parts":["sans-700.ttf-b30157bb8191c4ac-0.bin","sans-700.ttf-b30157bb8191c4ac-1.bin","sans-700.ttf-b30157bb8191c4ac-2.bin","sans-700.ttf-b30157bb8191c4ac-3.bin","sans-700.ttf-b30157bb8191c4ac-4.bin","sans-700.ttf-b30157bb8191c4ac-5.bin","sans-700.ttf-b30157bb8191c4ac-6.bin","sans-700.ttf-b30157bb8191c4ac-7.bin","sans-700.ttf-b30157bb8191c4ac-8.bin","sans-700.ttf-b30157bb8191c4ac-9.bin","sans-700.ttf-b30157bb8191c4ac-10.bin","sans-700.ttf-b30157bb8191c4ac-11.bin","sans-700.ttf-b30157bb8191c4ac-12.bin","sans-700.ttf-b30157bb8191c4ac-13.bin","sans-700.ttf-b30157bb8191c4ac-14.bin","sans-700.ttf-b30157bb8191c4ac-15.bin","sans-700.ttf-b30157bb8191c4ac-16.bin","sans-700.ttf-b30157bb8191c4ac-17.bin","sans-700.ttf-b30157bb8191c4ac-18.bin","sans-700.ttf-b30157bb8191c4ac-19.bin","sans-700.ttf-b30157bb8191c4ac-20.bin"],"partSize":524288},"sans.woff2":{"size":7781924,"sha256":"00b5ebc472f53f5ed3ded69572b1561e3a8871b9ce63e2223160d9a4e5a5f1e9","parts":["sans.woff2-00b5ebc472f53f5e-0.bin","sans.woff2-00b5ebc472f53f5e-1.bin","sans.woff2-00b5ebc472f53f5e-2.bin","sans.woff2-00b5ebc472f53f5e-3.bin","sans.woff2-00b5ebc472f53f5e-4.bin","sans.woff2-00b5ebc472f53f5e-5.bin","sans.woff2-00b5ebc472f53f5e-6.bin","sans.woff2-00b5ebc472f53f5e-7.bin","sans.woff2-00b5ebc472f53f5e-8.bin","sans.woff2-00b5ebc472f53f5e-9.bin","sans.woff2-00b5ebc472f53f5e-10.bin","sans.woff2-00b5ebc472f53f5e-11.bin","sans.woff2-00b5ebc472f53f5e-12.bin","sans.woff2-00b5ebc472f53f5e-13.bin","sans.woff2-00b5ebc472f53f5e-14.bin"],"partSize":524288},"serif-1.bin":{"size":13000000,"sha256":"4783d9ce3f6345fde9630dfb2fec69374bc3a493e869c8186167a098ea3ff241","parts":["serif-1.bin-4783d9ce3f6345fd-0.bin","serif-1.bin-4783d9ce3f6345fd-1.bin","serif-1.bin-4783d9ce3f6345fd-2.bin","serif-1.bin-4783d9ce3f6345fd-3.bin","serif-1.bin-4783d9ce3f6345fd-4.bin","serif-1.bin-4783d9ce3f6345fd-5.bin","serif-1.bin-4783d9ce3f6345fd-6.bin","serif-1.bin-4783d9ce3f6345fd-7.bin","serif-1.bin-4783d9ce3f6345fd-8.bin","serif-1.bin-4783d9ce3f6345fd-9.bin","serif-1.bin-4783d9ce3f6345fd-10.bin","serif-1.bin-4783d9ce3f6345fd-11.bin","serif-1.bin-4783d9ce3f6345fd-12.bin","serif-1.bin-4783d9ce3f6345fd-13.bin","serif-1.bin-4783d9ce3f6345fd-14.bin","serif-1.bin-4783d9ce3f6345fd-15.bin","serif-1.bin-4783d9ce3f6345fd-16.bin","serif-1.bin-4783d9ce3f6345fd-17.bin","serif-1.bin-4783d9ce3f6345fd-18.bin","serif-1.bin-4783d9ce3f6345fd-19.bin","serif-1.bin-4783d9ce3f6345fd-20.bin","serif-1.bin-4783d9ce3f6345fd-21.bin","serif-1.bin-4783d9ce3f6345fd-22.bin","serif-1.bin-4783d9ce3f6345fd-23.bin","serif-1.bin-4783d9ce3f6345fd-24.bin"],"partSize":524288},"serif-2.bin":{"size":12125512,"sha256":"282a5a2a52dfff3cddd076e3c73912058fe3233863784f01ab76a52c654058eb","parts":["serif-2.bin-282a5a2a52dfff3c-0.bin","serif-2.bin-282a5a2a52dfff3c-1.bin","serif-2.bin-282a5a2a52dfff3c-2.bin","serif-2.bin-282a5a2a52dfff3c-3.bin","serif-2.bin-282a5a2a52dfff3c-4.bin","serif-2.bin-282a5a2a52dfff3c-5.bin","serif-2.bin-282a5a2a52dfff3c-6.bin","serif-2.bin-282a5a2a52dfff3c-7.bin","serif-2.bin-282a5a2a52dfff3c-8.bin","serif-2.bin-282a5a2a52dfff3c-9.bin","serif-2.bin-282a5a2a52dfff3c-10.bin","serif-2.bin-282a5a2a52dfff3c-11.bin","serif-2.bin-282a5a2a52dfff3c-12.bin","serif-2.bin-282a5a2a52dfff3c-13.bin","serif-2.bin-282a5a2a52dfff3c-14.bin","serif-2.bin-282a5a2a52dfff3c-15.bin","serif-2.bin-282a5a2a52dfff3c-16.bin","serif-2.bin-282a5a2a52dfff3c-17.bin","serif-2.bin-282a5a2a52dfff3c-18.bin","serif-2.bin-282a5a2a52dfff3c-19.bin","serif-2.bin-282a5a2a52dfff3c-20.bin","serif-2.bin-282a5a2a52dfff3c-21.bin","serif-2.bin-282a5a2a52dfff3c-22.bin","serif-2.bin-282a5a2a52dfff3c-23.bin"],"partSize":524288},"serif.woff2":{"size":11032372,"sha256":"692ae76a6e144a999e8586e9d974b8d575a663f3ba861132f0f312bc29900fd2","parts":["serif.woff2-692ae76a6e144a99-0.bin","serif.woff2-692ae76a6e144a99-1.bin","serif.woff2-692ae76a6e144a99-2.bin","serif.woff2-692ae76a6e144a99-3.bin","serif.woff2-692ae76a6e144a99-4.bin","serif.woff2-692ae76a6e144a99-5.bin","serif.woff2-692ae76a6e144a99-6.bin","serif.woff2-692ae76a6e144a99-7.bin","serif.woff2-692ae76a6e144a99-8.bin","serif.woff2-692ae76a6e144a99-9.bin","serif.woff2-692ae76a6e144a99-10.bin","serif.woff2-692ae76a6e144a99-11.bin","serif.woff2-692ae76a6e144a99-12.bin","serif.woff2-692ae76a6e144a99-13.bin","serif.woff2-692ae76a6e144a99-14.bin","serif.woff2-692ae76a6e144a99-15.bin","serif.woff2-692ae76a6e144a99-16.bin","serif.woff2-692ae76a6e144a99-17.bin","serif.woff2-692ae76a6e144a99-18.bin","serif.woff2-692ae76a6e144a99-19.bin","serif.woff2-692ae76a6e144a99-20.bin","serif.woff2-692ae76a6e144a99-21.bin"],"partSize":524288},"xiaowei.ttf":{"size":8313972,"sha256":"cbe3d7f2416e3d59175d4147c432d5c4c3cd677a438ec4ececfd42a18f55c785","parts":["xiaowei.ttf-cbe3d7f2416e3d59-0.bin","xiaowei.ttf-cbe3d7f2416e3d59-1.bin","xiaowei.ttf-cbe3d7f2416e3d59-2.bin","xiaowei.ttf-cbe3d7f2416e3d59-3.bin","xiaowei.ttf-cbe3d7f2416e3d59-4.bin","xiaowei.ttf-cbe3d7f2416e3d59-5.bin","xiaowei.ttf-cbe3d7f2416e3d59-6.bin","xiaowei.ttf-cbe3d7f2416e3d59-7.bin","xiaowei.ttf-cbe3d7f2416e3d59-8.bin","xiaowei.ttf-cbe3d7f2416e3d59-9.bin","xiaowei.ttf-cbe3d7f2416e3d59-10.bin","xiaowei.ttf-cbe3d7f2416e3d59-11.bin","xiaowei.ttf-cbe3d7f2416e3d59-12.bin","xiaowei.ttf-cbe3d7f2416e3d59-13.bin","xiaowei.ttf-cbe3d7f2416e3d59-14.bin","xiaowei.ttf-cbe3d7f2416e3d59-15.bin"],"partSize":524288},"xiaowei.woff2":{"size":2469112,"sha256":"42bab768d0c9451be8e51bb5170b779fc19ae80731a3fa63a2845f63b665b8ee","parts":["xiaowei.woff2-42bab768d0c9451b-0.bin","xiaowei.woff2-42bab768d0c9451b-1.bin","xiaowei.woff2-42bab768d0c9451b-2.bin","xiaowei.woff2-42bab768d0c9451b-3.bin","xiaowei.woff2-42bab768d0c9451b-4.bin"],"partSize":524288},"zhimang.ttf":{"size":4052868,"sha256":"e1f4d3ff1f91533c6909e88a51f77a0924d62eea1383314b0f5d30d2f4406278","parts":["zhimang.ttf-e1f4d3ff1f91533c-0.bin","zhimang.ttf-e1f4d3ff1f91533c-1.bin","zhimang.ttf-e1f4d3ff1f91533c-2.bin","zhimang.ttf-e1f4d3ff1f91533c-3.bin","zhimang.ttf-e1f4d3ff1f91533c-4.bin","zhimang.ttf-e1f4d3ff1f91533c-5.bin","zhimang.ttf-e1f4d3ff1f91533c-6.bin","zhimang.ttf-e1f4d3ff1f91533c-7.bin"],"partSize":524288},"zhimang.woff2":{"size":2300720,"sha256":"d8ae6a7f291fbaeda78ea6e7dde4459d5b3f9fe30d4e850afe5ea04225fa220a","parts":["zhimang.woff2-d8ae6a7f291fbaed-0.bin","zhimang.woff2-d8ae6a7f291fbaed-1.bin","zhimang.woff2-d8ae6a7f291fbaed-2.bin","zhimang.woff2-d8ae6a7f291fbaed-3.bin","zhimang.woff2-d8ae6a7f291fbaed-4.bin"],"partSize":524288},"offline-editor.html":{"size":1297057,"sha256":"6d180af71cfc2c56f2fee474bef034d3e8bac7dffd41db5fe805ca17e6c7c16d"},"manifest.webmanifest":{"size":635,"sha256":"689a4ec7a597ce9ba46ad5835bd879ab91a6ba2f95501e7a8ce1e94e714cd9c8"},"icon-192.png":{"size":3978,"sha256":"5c560ea297ef6417be6af2d3de57dcfeafbefe798ba0b122247bc922df2993ca"},"icon-512.png":{"size":11149,"sha256":"70fbd950e0846bd415d2b3b1275fdde92ff6d973f5761e8ee140b00701b1c646"},"icon-maskable.png":{"size":11567,"sha256":"ed3d652de79469b772ddcf9e5d52b67060741b55036e784efcf008633b148fd8"},"apple-touch-icon.png":{"size":4556,"sha256":"ee017594220bd77f8662ec6624bede08d86dbb6674efb4125740dd33122567d9"},"FONT-LICENSES.txt":{"size":58942,"sha256":"179db9a2fb8ebab0ad9642d877efe34dee81a819fd4eceb077435a65a4c4f7da"}};
 const BASE = self.registration.scope;
 const PREFIX = 'pimopi:' + BASE + ':';
 const CORE = PREFIX + 'core:' + VERSION;
@@ -18,7 +18,9 @@ for (const [name,info] of Object.entries(FILES)) {
   const key = cache===CORE ? url : url+'?sha256='+info.sha256;
   groups[group].push(name);
   routes.set(url,name);
-  manifest.set(name,{...info,url,key,cache,group});
+  const parts=info.parts?.map(part=>new URL('font-parts/'+part,BASE).href);
+  if(parts)routes.set(new URL('font-parts/full-'+name,BASE).href,name);
+  manifest.set(name,{...info,url,key,cache,group,parts});
 }
 const jobs = new Map(), batches = new Map(), failures = new Set();
 const restarting = new Set();
@@ -45,7 +47,7 @@ async function status() {
       failed:[],current:[],receiving:0,stalled:[]
     };
     for (const name of names) {
-      const {key,size} = manifest.get(name);
+      const {key,size,parts,partSize} = manifest.get(name);
       group.size += size;
       if (keys.has(key)) {
         group.done++;
@@ -56,7 +58,11 @@ async function status() {
         group.receiving += Math.min(size,job.received);
         if (Date.now()-job.lastActivity>=stalledAfter) group.stalled.push(name);
       }
-      else if (failures.has(name)) group.failed.push(name);
+      else {
+        if(parts)group.receiving+=parts.reduce((sum,url,i)=>keys.has(url) ?
+          sum+Math.min(partSize,size-i*partSize) : sum,0);
+        if (failures.has(name)) group.failed.push(name);
+      }
     }
     group.ready = group.done===group.total;
   }
@@ -78,15 +84,12 @@ async function verified(file,bytes) {
     throw Error('Different build');
   return bytes;
 }
-async function readFile(file,job,reload) {
-  // Pages can briefly serve an old index.html together with a new worker.
-  // A digest mismatch gets one versioned request, never an unverified cache entry.
-  const url = reload ? file.url+'?v='+file.sha256 : file.url;
+async function transfer(url,size,job,reload,offset=0) {
   const {controller}=job;
   let timer;
   function activity(received) {
     job.lastActivity=Date.now();
-    job.received=received;
+    job.received=offset+received;
     clearTimeout(timer);
     timer=setTimeout(()=>controller.abort(),35000);
   }
@@ -100,13 +103,13 @@ async function readFile(file,job,reload) {
     let buffer;
     if (r.body?.getReader) {
       const reader=r.body.getReader();
-      const data=new Uint8Array(file.size);
+      const data=new Uint8Array(size);
       let offset=0;
       try {
         while (true) {
           const {done,value}=await reader.read();
           if (done) break;
-          if (offset+value.length>file.size) throw Error('Unexpected file size');
+          if (offset+value.length>size) throw Error('Unexpected file size');
           data.set(value,offset);
           offset+=value.length;
           if(value.length)activity(offset);
@@ -115,15 +118,43 @@ async function readFile(file,job,reload) {
         reader.cancel().catch(()=>{});
         reader.releaseLock();
       }
-      if (offset!==file.size) throw Error('Incomplete file');
+      if (offset!==size) throw Error('Incomplete file');
       buffer=data.buffer;
     } else {
       buffer=await r.arrayBuffer();
       activity(buffer.byteLength);
     }
-    const bytes = await verified(file,buffer);
-    return {bytes,type:r.headers.get('Content-Type') || 'application/octet-stream'};
+    if(buffer.byteLength!==size)throw Error('Incomplete file');
+    return {bytes:buffer,type:r.headers.get('Content-Type') || 'application/octet-stream'};
   } finally { clearTimeout(timer) }
+}
+async function readFile(file,job,reload) {
+  if(!file.parts){
+    const url=reload ? file.url+'?v='+file.sha256 : file.url;
+    const data=await transfer(url,file.size,job,reload);
+    await verified(file,data.bytes);
+    return data;
+  }
+  const cache=await caches.open(ASSETS);
+  const data=new Uint8Array(file.size);
+  for(const [i,url] of file.parts.entries()){
+    if(job.controller.signal.aborted)throw Error('Canceled');
+    const offset=i*file.partSize, size=Math.min(file.partSize,file.size-offset);
+    let bytes=await (await cache.match(url))?.arrayBuffer().catch(()=>undefined);
+    if(bytes?.byteLength!==size){
+      ({bytes}=await transfer(url,size,job,reload,offset));
+      await cache.put(url,new Response(bytes)).catch(()=>{});
+    }
+    data.set(new Uint8Array(bytes),offset);
+    job.received=offset+size;
+    job.lastActivity=Date.now();
+  }
+  try { await verified(file,data.buffer) }
+  catch (error) {
+    await Promise.all(file.parts.map(url=>cache.delete(url)));
+    throw error;
+  }
+  return {bytes:data.buffer,type:'application/octet-stream'};
 }
 function response(data) {
   // Rebuild from decoded bytes. In particular, don't retain gzip headers.
@@ -138,23 +169,11 @@ async function cached(file) {
 async function save(file,data) {
   const cache = await caches.open(file.cache);
   await cache.put(file.key,response(data));
+  if(file.parts)await Promise.all(file.parts.map(url=>cache.delete(url).catch(()=>{})));
 }
 async function serveEditor(request) {
-  // Offline startup uses a small shell and the font files already stored on
-  // the device. Online visits to an unprepared device receive the inline fonts.
   const shell = await cached(manifest.get(offlineEditor));
-  if (shell) {
-    const assets = new Set(await inventory(ASSETS).catch(()=>[]));
-    if (groups.fonts.every(name=>assets.has(manifest.get(name).key))) return shell;
-  }
-  try {
-    const latest=await fetch(request);
-    return latest.ok || !shell ? latest : shell;
-  }
-  catch (error) {
-    if (shell) return shell;
-    throw error;
-  }
+  return shell || fetch(request);
 }
 function startJob(name,retry) {
   const old = jobs.get(name);
@@ -236,7 +255,7 @@ self.addEventListener('activate',event=>{
     await self.clients.claim();
     const old = (await caches.keys()).filter(k=>k.startsWith(PREFIX+'core:') && k!==CORE);
     await Promise.all(old.map(k=>caches.delete(k)));
-    const keep = new Set(Array.from(manifest.values(),item=>item.key));
+    const keep = new Set(Array.from(manifest.values()).flatMap(item=>[item.key,...item.parts||[]]));
     const assets = await caches.open(ASSETS);
     for (const key of await assets.keys()) if (!keep.has(key.url)) await assets.delete(key);
     await report();
