@@ -23989,9 +23989,11 @@ function requestPosterFont(s,retry=false) {
     job.controller?.abort();
     job.status = 'failed';
   }).then(() => {
-    if (fontJobs.get(key) !== job || watchedFont !== job || key !== fontKey(state)) return;
-    if (job.status === 'ready') render();
-    else showFontStatus(job);
+    if (fontJobs.get(key) !== job || key !== fontKey(state)) return;
+    if (job.status === 'ready') {
+      refreshFontExports(job);
+      if(watchedFont===job)render();
+    } else if(watchedFont===job)showFontStatus(job);
   });
   return job;
 }
@@ -24038,6 +24040,16 @@ function updateFontProgress(job,received,size) {
   if(job===watchedFont && job.key===fontKey(state))showFontStatus(job);
 }
 function installFontStatus() {
+  function retryFailedFont(){
+    if(!navigator.onLine)return;
+    const job=fontJobs.get(fontKey(state));
+    if(job?.status!=='failed' || job.id==='custom')return;
+    watchedFont=requestPosterFont(state,true);
+    showFontStatus(watchedFont);
+    render();
+  }
+  window.addEventListener('online',retryFailedFont);
+  $('font').addEventListener('change',()=>queueMicrotask(retryFailedFont));
   if(hostedFontParts)navigator.serviceWorker?.addEventListener('message',event=>{
     const data=event.data;
     if(event.source!==navigator.serviceWorker.controller || data?.type!=='PIMOPI_FONT_PROGRESS')return;
@@ -25489,6 +25501,7 @@ async function exportPng() {
     if(!split || !canResumeSlices(plan))clearImageOutputs();
     else showExportNotice();
     revision = imageRevision;
+    imageFontFamily=s[previewFamily];
     const generation = revision;
     const base = exportBaseName(s);
     if (split) {
@@ -25516,6 +25529,7 @@ async function exportPng() {
     exporting = false;
     hidePause();
     setImageExportBusy(false);
+    resumeFontRefresh();
   }
 }
 
@@ -25782,6 +25796,30 @@ function hidePause(){
   $('pauseSlices').textContent='暂停生成';
 }
 let wholeFile = null;
+let imageFontFamily=null;
+let refreshWholeRevision=null;
+function resumeFontRefresh(){
+  if(exporting || refreshWholeRevision===null)return;
+  const current=refreshWholeRevision===imageRevision;
+  refreshWholeRevision=null;
+  if(current && $('result').open && activeExportPage==='whole')exportPng();
+}
+function refreshFontExports(job){
+  const oldImage=imageFontFamily && imageFontFamily!==job.family;
+  const oldPSD=lastPSDOutput && lastPSDOutput.state[previewFamily]!==job.family;
+  if(!oldImage && !oldPSD)return;
+  const whole=oldImage && $('exportMode').value==='whole';
+  invalidateExportPreview();
+  if(oldImage){
+    showExportNotice('字体已加载，请重新生成'+(whole?'整图。':'切图。'));
+    if(whole)refreshWholeRevision=imageRevision;
+  }
+  if(oldPSD){
+    $('psdNotice').textContent='字体已加载，请重新生成 PSD。';
+    $('psdNotice').hidden=false;
+  }
+  resumeFontRefresh();
+}
 function exportFontNote(s){
   if(s[previewFamily]===serifPreviewFamily)return ' 思源宋体尚未完整加载，部分文字可能使用系统字体。';
   return s[previewFamily]===systemFamily?' 原字体暂不可用，已使用系统字体。请核对换行和排版。':'';
@@ -25795,6 +25833,7 @@ function showExportNotice(message='',error=false) {
 }
 function clearImageOutputs() {
   imageRevision++;
+  imageFontFamily=null;
   sliceJob=null;
   hidePause();
   activeSliceFiles = [];
@@ -26207,7 +26246,7 @@ function psdBase64Bytes(data){const binary=atob(data),bytes=new Uint8Array(binar
 function readPsdZipEntries(bytes){const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.byteLength);let end=bytes.length-22;while(end>=Math.max(0,bytes.length-65557)&&view.getUint32(end,true)!==0x06054b50)end--;if(end<0)throw Error('字体压缩包无效');const count=view.getUint16(end+10,true),entries=[];let pos=view.getUint32(end+16,true);for(let n=0;n<count;n++){if(view.getUint32(pos,true)!==0x02014b50)throw Error('字体索引无效');const nameLen=view.getUint16(pos+28,true),extraLen=view.getUint16(pos+30,true),commentLen=view.getUint16(pos+32,true),size=46+nameLen+extraLen+commentLen,offset=view.getUint32(pos+42,true),compressed=view.getUint32(pos+20,true),localName=view.getUint16(offset+26,true),localExtra=view.getUint16(offset+28,true),flags=view.getUint16(pos+8,true);if(flags&8)throw Error('不支持的字体包格式');entries.push({name:new TextDecoder().decode(bytes.subarray(pos+46,pos+46+nameLen)),local:bytes.subarray(offset,offset+30+localName+localExtra+compressed),central:bytes.slice(pos,pos+size)});pos+=size}return entries;}
 async function packagePsdWithFonts(psdBlob,psdName,s){const primary=await zipPNGs([{name:psdName,blob:psdBlob}]),entries=readPsdZipEntries(new Uint8Array(await primary.arrayBuffer()));const id=bundledFontId(s.font);if(id==='custom'&&s.customFontData){const data=s.customFontData.split(',')[1],bytes=psdBase64Bytes(data),magic=String.fromCharCode(...bytes.subarray(0,4)),ext=magic==='wOF2'?'woff2':magic==='wOFF'?'woff':magic==='OTTO'?'otf':'ttf';const custom=await zipPNGs([{name:'fonts/导入字体.'+ext,blob:new Blob([bytes])},{name:'fonts/说明.txt',blob:new Blob(['这是自行导入的字体文件，请保留其原始授权文件。安装后在 Photoshop 中指定对应字体。'])}]);entries.push(...readPsdZipEntries(new Uint8Array(await custom.arrayBuffer())))}else{const names=id==='sans'?['sans-400.ttf','sans-700.ttf']:[id+'.ttf'];const selected=await Promise.all(names.map(async name=>{const parts=name==='serif.ttf'?['serif-1.bin','serif-2.bin']:[name];const blobs=await Promise.all(parts.map(async part=>{return downloadFontAsset(part)}));return {name:'fonts/'+name,blob:new Blob(blobs)}}));const license=await downloadFontAsset('FONT-LICENSES.txt');selected.push({name:'fonts/FONT-LICENSES.txt',blob:license});const fonts=readPsdZipEntries(new Uint8Array(await (await zipPNGs(selected)).arrayBuffer()));entries.push(...fonts);if(!entries.some(e=>/\.(ttf|otf|woff2?)$/.test(e.name)))throw Error('未找到当前字体安装文件');}const chunks=[],central=[];let offset=0;for(const entry of entries){chunks.push(entry.local);const cd=entry.central.slice();new DataView(cd.buffer).setUint32(42,offset,true);central.push(cd);offset+=entry.local.length;}const end=new Uint8Array(22),v=new DataView(end.buffer);v.setUint32(0,0x06054b50,true);v.setUint16(8,entries.length,true);v.setUint16(10,entries.length,true);v.setUint32(12,central.reduce((n,b)=>n+b.length,0),true);v.setUint32(16,offset,true);return new Blob([...chunks,...central,end],{type:'application/zip'});}
 
-async function exportLayeredPSD(){if(exporting)return;exporting=true;$('psdNotice').hidden=true;$('exportPSD').disabled=true;$('exportFileName').disabled=true;let recorder;try{notify('正在生成可编辑分组 PSD，请稍候…');const stamp=exportStateStamp(),s=clone(state),flat=document.createElement('canvas');await chooseExportFamily(s);const useSystem=s[previewFamily]===systemFamily;const layout=geometry(s);if(layout.height>MAX_IMAGE_SIDE||s.width*layout.height>12000000)throw Error('画布过大，请缩小后导出 PSD 或使用高清切图');await draw(flat,s,1,{g:layout});recorder=makePsdRecorder(flat.width,flat.height,bundledFontId(s.font));recorder.useSystemFont=useSystem;if(!useSystem&&bundledFontId(s.font)==='custom')recorder.customFontName=await selectedPsdFontName(s);const capture=document.createElement('canvas');await draw(capture,{...s,_psdRecorder:recorder},1,{g:layout});recorder.flush?.();const prune=children=>children.filter(layer=>{if(layer.children){layer.children=prune(layer.children);return layer.children.length}return true});const orderGroups=layers=>{for(const layer of layers){if(layer.children){orderGroups(layer.children);const groups=layer.children.filter(child=>child.children),leaves=layer.children.filter(child=>!child.children);if(groups.length)layer.children=[...leaves,...groups.reverse()];}}};const ordered=prune(recorder.groups);orderGroups(ordered);const background=ordered.filter(layer=>layer.name==='背景'),content=ordered.filter(layer=>layer.name!=='背景');const children=[...background,...content.reverse().filter(layer=>layer!==recorder.watermark),...content.filter(layer=>layer===recorder.watermark)];const bytes=agPsd.writePsdUint8Array({width:flat.width,height:flat.height,canvas:flat,children},{generateThumbnail:false,invalidateTextLayers:true});const check=agPsd.readPsd(bytes,{skipLayerImageData:true,skipCompositeImageData:true,skipThumbnail:true});let texts=0,groups=0;const inspect=layers=>{for(const layer of layers||[]){if(layer.children){groups++;inspect(layer.children)}if(layer.text)texts++}};inspect(check.children);if(!texts||!groups)throw Error('PSD 图层校验失败');if(stamp!==exportStateStamp())throw Error('内容已修改，请重新生成 PSD');const link=$('downloadPSD');if(link.dataset.url)URL.revokeObjectURL(link.dataset.url);const psdBlob=new Blob([bytes],{type:'image/vnd.adobe.photoshop'});const exportDay=new Date(),dateLabel=exportDay.getFullYear()+String(exportDay.getMonth()+1).padStart(2,'0')+String(exportDay.getDate()).padStart(2,'0'),titleLabel=String(s.title||'未命名').trim().replace(/[<>:"/\\|?*\x00-\x1f]/g,'').replace(/\s+/g,' ').replace(/[. ]+$/,'').slice(0,80)||'未命名';link.download=exportBaseName(s)+'.psd';let includeFonts=false,outputBlob=psdBlob,fontNote=exportFontNote(s);if($('psdIncludeFonts').checked){if(useSystem)fontNote+=' 此文件未附带系统字体。';else{try{outputBlob=await packagePsdWithFonts(psdBlob,link.download,s);includeFonts=true}catch(e){fontNote='字体包未下载完成，已保留可下载的 PSD。'}}}if(stamp!==exportStateStamp())throw Error('内容已修改，请重新生成 PSD');if(includeFonts)link.download=link.download.replace(/\.psd$/i,'-含字体.zip');link.textContent=includeFonts?'下载 PSD 与字体 ZIP':'下载可编辑分组 PSD';link.href=URL.createObjectURL(outputBlob);link.dataset.url=link.href;link.hidden=false;lastPSDOutput={blob:psdBlob,state:s,includeFonts};if(fontNote){$('psdNotice').textContent=fontNote;$('psdNotice').hidden=false;}notify('已生成 '+groups+' 个分组、'+texts+' 个可编辑文字层，点击下载保存');flat.width=flat.height=capture.width=capture.height=1;}catch(e){$('psdNotice').textContent=e.message;$('psdNotice').hidden=false;notify(e.message)}finally{if(recorder){recorder.flush=null;recorder.groups.length=0}exporting=false;$('exportPSD').disabled=false;$('exportFileName').disabled=false}}
+async function exportLayeredPSD(){if(exporting)return;exporting=true;$('psdNotice').hidden=true;$('exportPSD').disabled=true;$('exportFileName').disabled=true;let recorder;try{notify('正在生成可编辑分组 PSD，请稍候…');const stamp=exportStateStamp(),s=clone(state),flat=document.createElement('canvas');await chooseExportFamily(s);const useSystem=s[previewFamily]===systemFamily;const layout=geometry(s);if(layout.height>MAX_IMAGE_SIDE||s.width*layout.height>12000000)throw Error('画布过大，请缩小后导出 PSD 或使用高清切图');await draw(flat,s,1,{g:layout});recorder=makePsdRecorder(flat.width,flat.height,bundledFontId(s.font));recorder.useSystemFont=useSystem;if(!useSystem&&bundledFontId(s.font)==='custom')recorder.customFontName=await selectedPsdFontName(s);const capture=document.createElement('canvas');await draw(capture,{...s,_psdRecorder:recorder},1,{g:layout});recorder.flush?.();const prune=children=>children.filter(layer=>{if(layer.children){layer.children=prune(layer.children);return layer.children.length}return true});const orderGroups=layers=>{for(const layer of layers){if(layer.children){orderGroups(layer.children);const groups=layer.children.filter(child=>child.children),leaves=layer.children.filter(child=>!child.children);if(groups.length)layer.children=[...leaves,...groups.reverse()];}}};const ordered=prune(recorder.groups);orderGroups(ordered);const background=ordered.filter(layer=>layer.name==='背景'),content=ordered.filter(layer=>layer.name!=='背景');const children=[...background,...content.reverse().filter(layer=>layer!==recorder.watermark),...content.filter(layer=>layer===recorder.watermark)];const bytes=agPsd.writePsdUint8Array({width:flat.width,height:flat.height,canvas:flat,children},{generateThumbnail:false,invalidateTextLayers:true});const check=agPsd.readPsd(bytes,{skipLayerImageData:true,skipCompositeImageData:true,skipThumbnail:true});let texts=0,groups=0;const inspect=layers=>{for(const layer of layers||[]){if(layer.children){groups++;inspect(layer.children)}if(layer.text)texts++}};inspect(check.children);if(!texts||!groups)throw Error('PSD 图层校验失败');if(s[previewFamily]!==family(state))throw Error('字体已更新，请重新生成 PSD。');if(stamp!==exportStateStamp())throw Error('内容已修改，请重新生成 PSD');const link=$('downloadPSD');if(link.dataset.url)URL.revokeObjectURL(link.dataset.url);const psdBlob=new Blob([bytes],{type:'image/vnd.adobe.photoshop'});const exportDay=new Date(),dateLabel=exportDay.getFullYear()+String(exportDay.getMonth()+1).padStart(2,'0')+String(exportDay.getDate()).padStart(2,'0'),titleLabel=String(s.title||'未命名').trim().replace(/[<>:"/\\|?*\x00-\x1f]/g,'').replace(/\s+/g,' ').replace(/[. ]+$/,'').slice(0,80)||'未命名';link.download=exportBaseName(s)+'.psd';let includeFonts=false,outputBlob=psdBlob,fontNote=exportFontNote(s);if($('psdIncludeFonts').checked){if(useSystem)fontNote+=' 此文件未附带系统字体。';else{try{outputBlob=await packagePsdWithFonts(psdBlob,link.download,s);includeFonts=true}catch(e){fontNote='字体包未下载完成，已保留可下载的 PSD。'}}}if(s[previewFamily]!==family(state))throw Error('字体已更新，请重新生成 PSD。');if(stamp!==exportStateStamp())throw Error('内容已修改，请重新生成 PSD');if(includeFonts)link.download=link.download.replace(/\.psd$/i,'-含字体.zip');link.textContent=includeFonts?'下载 PSD 与字体 ZIP':'下载可编辑分组 PSD';link.href=URL.createObjectURL(outputBlob);link.dataset.url=link.href;link.hidden=false;lastPSDOutput={blob:psdBlob,state:s,includeFonts};if(fontNote){$('psdNotice').textContent=fontNote;$('psdNotice').hidden=false;}notify('已生成 '+groups+' 个分组、'+texts+' 个可编辑文字层，点击下载保存');flat.width=flat.height=capture.width=capture.height=1;}catch(e){$('psdNotice').textContent=e.message;$('psdNotice').hidden=false;notify(e.message)}finally{if(recorder){recorder.flush=null;recorder.groups.length=0}exporting=false;$('exportPSD').disabled=false;$('exportFileName').disabled=false;resumeFontRefresh()}}
 
 $('exportPSD').onclick=exportLayeredPSD;
 
